@@ -1,0 +1,66 @@
+{
+  "charts": [
+    {
+      "filename": "demo_line_scaling.png",
+      "type": "line",
+      "title": "长时程滚推相对 L2 误差随预测步数变化（5 次种子均值 ± 标准差）",
+      "xlabel": "预测时间步 (Rollout Steps)",
+      "ylabel": "相对 L2 误差 (↓ 越低越好)",
+      "x": [10, 20, 40, 60, 80, 100],
+      "ylim": [0.0, 0.24],
+      "legend_loc": "upper left",
+      "value_format": "{:.3f}",
+      "series": [
+        {
+          "name": "Ours (Sparse-PhysMoE)",
+          "y": [0.008, 0.015, 0.028, 0.043, 0.058, 0.072],
+          "std": [0.001, 0.002, 0.003, 0.004, 0.005, 0.006],
+          "highlight": true,
+          "annotate_last": true
+        },
+        {
+          "name": "GraphCast-Base",
+          "y": [0.012, 0.026, 0.054, 0.089, 0.128, 0.168],
+          "std": [0.002, 0.003, 0.006, 0.008, 0.011, 0.013],
+          "annotate_last": true
+        },
+        {
+          "name": "FNO-3D",
+          "y": [0.016, 0.035, 0.072, 0.118, 0.165, 0.212],
+          "std": [0.002, 0.004, 0.007, 0.010, 0.014, 0.016],
+          "annotate_last": true
+        }
+      ]
+    },
+    {
+      "filename": "demo_bar_benchmark.png",
+      "type": "bar",
+      "title": "三大流体基准测试精度对比（Accuracy Score ↑）",
+      "xlabel": "基准数据集",
+      "ylabel": "综合得分 (%)",
+      "categories": ["2D Navier-Stokes", "3D Turbulence", "Airfoil Transonic"],
+      "ylim": [65, 102],
+      "value_format": "{:.1f}",
+      "legend_loc": "upper right",
+      "legend_ncol": 3,
+      "series": [
+        {
+          "name": "FNO-3D",
+          "y": [84.2, 76.5, 81.8],
+          "yerr": [1.1, 1.4, 1.2]
+        },
+        {
+          "name": "GraphCast-Base",
+          "y": [89.6, 82.4, 86.9],
+          "yerr": [0.9, 1.1, 0.8]
+        },
+        {
+          "name": "Ours (Sparse-PhysMoE)",
+          "y": [95.4, 91.2, 93.8],
+          "yerr": [0.6, 0.8, 0.7],
+          "highlight": true
+        }
+      ]
+    }
+  ]
+}

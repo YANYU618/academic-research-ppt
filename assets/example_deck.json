@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "theme": "nature-editorial",
+    "venue": "组会论文汇报 · NeurIPS 2026 Spotlight",
+    "author": "汇报人：张明",
+    "affiliation": "人工智能实验室",
+    "date": "2026 年 12 月",
+    "footer": "Sparse-MoE 科学计算加速框架 · 组会精读"
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "稀疏混合专家驱动的多尺度偏微分方程求解框架",
+      "subtitle": "兼顾跨尺度物理守恒与低显存推理的新一代神经算子架构",
+      "venue": "组会论文汇报 · Short (6页示例)"
+    },
+    {
+      "layout": "two_column",
+      "section_tag": "01 · Background & Motivation",
+      "title": "传统神经算子在多尺度湍流预测中面临精度与算力双重瓶颈",
+      "left": {
+        "title": "现有方法局限",
+        "bullets": [
+          "频域截断失真：FNO 丢弃高频模态导致边界层细节模糊",
+          "显存开销激增：稠密注意力在 3D 网格上呈平方复杂度",
+          "物理约束缺失：长时程滚推容易累积发散误差"
+        ]
+      },
+      "right": {
+        "title": "本文核心思路",
+        "bullets": [
+          "尺度感知路由：按局部梯度动态分配低频与高频专家",
+          "稀疏激活机制：单步仅激活 2/8 专家，FLOPs 降低 61%",
+          "守恒投影层：在输出端显式施加无散度物理约束"
+        ]
+      },
+      "citation": "Ref: Li et al., FNO (ICLR 2021); Raissi et al., PINNs (JCP 2019)"
+    },
+    {
+      "layout": "method_flow",
+      "section_tag": "02 · Methodology",
+      "title": "四阶段稀疏神经算子框架实现物理先验与高效计算的统一",
+      "steps": [
+        {
+          "title": "多尺度网格编码",
+          "desc": "采用小波分解提取空间低频全局场与高频局部细节特征。"
+        },
+        {
+          "title": "物理梯度路由器",
+          "desc": "结合局部涡量与梯度幅值，将不同区域 Token 路由至专属专家。"
+        },
+        {
+          "title": "稀疏专家求解",
+          "desc": "低频专家使用谱卷积，高频专家使用局部图卷积协同更新。"
+        },
+        {
+          "title": "守恒投影解码",
+          "desc": "通过可微 Helmholtz 投影确保预测速度场满足质量守恒。"
+        }
+      ],
+      "note": "训练目标：总损失 L = L_data + 0.15 * L_pde + 0.02 * L_load_balance，在单机 8×A100 上 14 小时收敛。"
+    },
+    {
+      "layout": "table",
+      "section_tag": "03 · Main Results",
+      "title": "本文方法在三个主流流体基准上均取得最低相对 L2 误差",
+      "headers": ["方法", "2D Navier-Stokes ↓", "3D Turbulence ↓", "Airfoil Transonic ↓", "推理耗时 (ms) ↓"],
+      "rows": [
+        ["FNO-3D", "0.0148", "0.0892", "0.0231", "42.5"],
+        ["U-Net + Attention", "0.0121", "0.0764", "0.0195", "78.3"],
+        ["GraphCast-Base", "0.0109", "0.0710", "0.0182", "65.1"],
+        ["Ours (Sparse-PhysMoE)", "0.0074", "0.0528", "0.0136", "28.4"]
+      ],
+      "highlight_row": 3,
+      "note": "注：表中误差均为 5 次随机种子平均相对 L2 误差；在 3D 湍流场景下较次优基线误差降低 25.6%，推理提速 2.3×。"
+    },
+    {
+      "layout": "kpi_metrics",
+      "section_tag": "04 · Ablation & Efficiency",
+      "title": "稀疏路由与守恒投影分别带来显著速度收益与长时稳定性提升",
+      "metrics": [
+        {"label": "3D 误差降幅", "value": "-25.6%", "delta": "vs GraphCast-Base"},
+        {"label": "推理计算量", "value": "-61%", "delta": "Top-2 稀疏专家激活"},
+        {"label": "100步漂移控制", "value": "3.4×", "delta": "守恒投影降低发散率"}
+      ],
+      "bullets": [
+        "移除物理梯度路由改为标准随机路由后，高频涡旋区域误差上升 18.2%",
+        "关闭守恒投影层对单步精度影响较小，但 50 步滚推后能量漂移显著扩大"
+      ]
+    },
+    {
+      "layout": "ending",
+      "title": "感谢聆听 · 欢迎讨论与指正",
+      "subtitle": "Sparse-PhysMoE：面向科学计算的稀疏多尺度神经算子",
+      "contacts": [
+        "Email: researcher@university.edu.cn",
+        "Code & Checkpoints: github.com/example/sparse-physmoe"
+      ],
+      "references": [
+        "[1] Li Z, et al. Fourier Neural Operator for Parametric Partial Differential Equations. ICLR 2021.",
+        "[2] Lam R, et al. Learning skillful medium-range global weather forecasting. Science 2023."
+      ]
+    }
+  ]
+}

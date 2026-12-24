@@ -1,0 +1,46 @@
+step,method,seed,rel_l2_error,latency_ms
+10,Ours (Sparse-PhysMoE),1,0.0076,28.1
+10,Ours (Sparse-PhysMoE),2,0.0082,28.5
+10,Ours (Sparse-PhysMoE),3,0.0079,28.3
+20,Ours (Sparse-PhysMoE),1,0.0142,28.2
+20,Ours (Sparse-PhysMoE),2,0.0156,28.6
+20,Ours (Sparse-PhysMoE),3,0.0149,28.4
+40,Ours (Sparse-PhysMoE),1,0.0268,28.3
+40,Ours (Sparse-PhysMoE),2,0.0291,28.7
+40,Ours (Sparse-PhysMoE),3,0.0279,28.5
+60,Ours (Sparse-PhysMoE),1,0.0412,28.4
+60,Ours (Sparse-PhysMoE),2,0.0448,28.9
+60,Ours (Sparse-PhysMoE),3,0.0430,28.5
+80,Ours (Sparse-PhysMoE),1,0.0554,28.5
+80,Ours (Sparse-PhysMoE),2,0.0602,28.8
+80,Ours (Sparse-PhysMoE),3,0.0581,28.6
+10,GraphCast-Base,1,0.0115,64.8
+10,GraphCast-Base,2,0.0128,65.4
+10,GraphCast-Base,3,0.0121,65.1
+20,GraphCast-Base,1,0.0245,64.9
+20,GraphCast-Base,2,0.0274,65.6
+20,GraphCast-Base,3,0.0261,65.2
+40,GraphCast-Base,1,0.0512,65.0
+40,GraphCast-Base,2,0.0569,65.8
+40,GraphCast-Base,3,0.0540,65.3
+60,GraphCast-Base,1,0.0842,65.1
+60,GraphCast-Base,2,0.0938,65.9
+60,GraphCast-Base,3,0.0890,65.4
+80,GraphCast-Base,1,0.1210,65.2
+80,GraphCast-Base,2,0.1348,66.0
+80,GraphCast-Base,3,0.1281,65.5
+10,FNO-3D,1,0.0151,42.2
+10,FNO-3D,2,0.0169,42.8
+10,FNO-3D,3,0.0160,42.5
+20,FNO-3D,1,0.0328,42.3
+20,FNO-3D,2,0.0372,42.9
+20,FNO-3D,3,0.0351,42.6
+40,FNO-3D,1,0.0675,42.4
+40,FNO-3D,2,0.0764,43.0
+40,FNO-3D,3,0.0721,42.7
+60,FNO-3D,1,0.1112,42.5
+60,FNO-3D,2,0.1248,43.1
+60,FNO-3D,3,0.1180,42.8
+80,FNO-3D,1,0.1560,42.6
+80,FNO-3D,2,0.1742,43.2
+80,FNO-3D,3,0.1651,42.9
